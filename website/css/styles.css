@@ -367,9 +367,10 @@ section{padding:64px 0}
 .home-story .sec-title .gold{color:var(--gold)}
 .story-split{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
 .story-video .video-thumb{border-radius:20px;border:1px solid rgba(255,191,59,.35);box-shadow:0 24px 60px rgba(0,0,0,.5)}
-.story-text .sec-title{margin:10px 0 16px}
+.story-text .sec-title{margin:10px 0 16px;font-size:clamp(1.6rem,2.6vw,2.2rem);white-space:nowrap}
 .story-quote{color:var(--soft);font-size:1.12rem;line-height:1.65;margin:0 0 20px}
-.story-text .video-name{font-family:var(--display);font-weight:700;font-size:1.05rem;color:var(--ink);margin-bottom:18px}
+.story-foot{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.story-text .video-name{font-family:var(--display);font-weight:700;font-size:1.05rem;color:var(--ink)}
 .story-more{color:var(--gold);text-decoration:none;font-weight:600}
 @media (max-width:900px){
   .story-split{grid-template-columns:1fr;gap:28px}
