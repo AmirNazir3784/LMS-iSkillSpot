@@ -10,6 +10,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="icon" href="assets/images/favicon.ico" sizes="any">
 <link rel="stylesheet" href="css/styles.css">
+<link rel="preconnect" href="https://www.facebook.com">
+<link rel="preconnect" href="https://static.xx.fbcdn.net" crossorigin>
 </head>
 <body>
 
@@ -210,7 +212,7 @@
     if(!url) return '';
     var m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/);
     if(m) return 'https://www.youtube.com/embed/' + m[1] + '?autoplay=1&rel=0';
-    if(/facebook\.com\//.test(url)) return 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(url) + '&show_text=false&autoplay=true';
+    if(/facebook\.com\//.test(url)) return 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(url) + '&show_text=false&autoplay=true&width=1280&height=720';
     return url;
   }
   function openPlayer(card){
