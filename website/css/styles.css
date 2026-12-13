@@ -363,7 +363,7 @@ section{padding:64px 0}
   .campus-col+.campus-col{border-left:none;border-top:1px solid rgba(255,255,255,.1)}
 }
 /* Homepage success story video */
-.home-story{padding-bottom:8px}
+.home-story{background:linear-gradient(180deg,#171B4E,#12153F);border-top:1px solid rgba(255,191,59,.22);border-bottom:1px solid rgba(255,191,59,.22)}
 .home-story .sec-title .gold{color:var(--gold)}
 .story-split{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
 .story-video .video-thumb{border-radius:20px;border:1px solid rgba(255,191,59,.35);box-shadow:0 24px 60px rgba(0,0,0,.5)}
