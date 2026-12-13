@@ -58,17 +58,22 @@
 </header>
 
 <section class="home-story">
-  <div class="wrap center reveal">
-    <div class="eyebrow">Success Story</div>
-    <h2 class="sec-title">Hear it from <span class="gold">our student</span></h2>
-    <p class="sec-lead">Real student, real result — watch the journey in their own words.</p>
-    <article class="video-card story-video" data-video="" role="button" tabindex="0" aria-label="Play success story video">
-      <div class="video-thumb">
-        <span class="play-btn"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#0A0D30"/></svg></span>
-        <span class="video-soon">Video coming soon</span>
+  <div class="wrap reveal">
+    <div class="story-split">
+      <article class="video-card story-video" data-video="" role="button" tabindex="0" aria-label="Play success story video">
+        <div class="video-thumb">
+          <span class="play-btn"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#0A0D30"/></svg></span>
+          <span class="video-soon">Video coming soon</span>
+        </div>
+      </article>
+      <div class="story-text">
+        <div class="eyebrow">Success Story</div>
+        <h2 class="sec-title">Hear it from <span class="gold">our student</span></h2>
+        <p class="story-quote">&ldquo;I joined with zero experience. Within months of finishing my course, I landed my first client and started earning online — right here from Shujabad.&rdquo;</p>
+        <div class="video-name">Student Name</div>
+        <a class="story-more" href="stories.html">Watch more stories &rarr;</a>
       </div>
-    </article>
-    <div class="story-meta"><span class="video-name">Student Name</span><a href="stories.html">Watch more stories &rarr;</a></div>
+    </div>
   </div>
 </section>
 
@@ -261,7 +266,7 @@
   }
   function openPlayer(card){
     var url = embedUrl(card.getAttribute('data-video') || '');
-    var name = document.querySelector('.story-meta .video-name');
+    var name = document.querySelector('.story-text .video-name');
     nameEl.textContent = name ? name.textContent : '';
     if(url){
       frame.innerHTML = '<iframe src="' + url + '" title="Student success story video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
