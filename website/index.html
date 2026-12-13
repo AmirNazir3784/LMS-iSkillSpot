@@ -57,6 +57,21 @@
   </div>
 </header>
 
+<section class="home-story">
+  <div class="wrap center reveal">
+    <div class="eyebrow">Success Story</div>
+    <h2 class="sec-title">Hear it from <span class="gold">our student</span></h2>
+    <p class="sec-lead">Real student, real result — watch the journey in their own words.</p>
+    <article class="video-card story-video" data-video="" role="button" tabindex="0" aria-label="Play success story video">
+      <div class="video-thumb">
+        <span class="play-btn"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#0A0D30"/></svg></span>
+        <span class="video-soon">Video coming soon</span>
+      </div>
+    </article>
+    <div class="story-meta"><span class="video-name">Student Name</span><a href="stories.html">Watch more stories &rarr;</a></div>
+  </div>
+</section>
+
 <section class="courses" id="courses">
   <div class="wrap">
     <div class="center reveal">
@@ -217,5 +232,63 @@
 <script src="js/main.js"></script>
 <script src="js/config.js"></script>
 <script src="js/courses.js"></script>
+<div class="lightbox" id="videoLightbox" role="dialog" aria-modal="true" aria-label="Success story video player">
+  <button class="lb-close" id="lbClose" aria-label="Close video">&times;</button>
+  <div class="player-wrap">
+    <div class="player-frame" id="playerFrame">
+      <div class="player-placeholder">
+        <span class="play-btn"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#0A0D30"/></svg></span>
+        <span class="video-soon">Video coming soon</span>
+      </div>
+    </div>
+    <div class="lb-name" id="lbName">Student Name</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var lb = document.getElementById('videoLightbox');
+  if(!lb) return;
+  var frame = document.getElementById('playerFrame');
+  var nameEl = document.getElementById('lbName');
+  var closeBtn = document.getElementById('lbClose');
+  var placeholder = frame.innerHTML;
+  function embedUrl(url){
+    if(!url) return '';
+    var m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/);
+    if(m) return 'https://www.youtube.com/embed/' + m[1] + '?autoplay=1&rel=0';
+    return url;
+  }
+  function openPlayer(card){
+    var url = embedUrl(card.getAttribute('data-video') || '');
+    var name = document.querySelector('.story-meta .video-name');
+    nameEl.textContent = name ? name.textContent : '';
+    if(url){
+      frame.innerHTML = '<iframe src="' + url + '" title="Student success story video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>';
+    } else {
+      frame.innerHTML = placeholder;
+    }
+    lb.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    closeBtn.focus();
+  }
+  function closePlayer(){
+    lb.classList.remove('open');
+    frame.innerHTML = placeholder;
+    document.body.style.overflow = '';
+  }
+  document.querySelectorAll('.story-video').forEach(function(card){
+    card.addEventListener('click', function(){ openPlayer(card); });
+    card.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); openPlayer(card); }
+    });
+  });
+  closeBtn.addEventListener('click', closePlayer);
+  lb.addEventListener('click', function(e){ if(e.target === lb) closePlayer(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && lb.classList.contains('open')) closePlayer();
+  });
+})();
+</script>
 </body>
 </html>

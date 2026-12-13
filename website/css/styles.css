@@ -362,3 +362,11 @@ section{padding:64px 0}
   .campus-panel{grid-template-columns:1fr}
   .campus-col+.campus-col{border-left:none;border-top:1px solid rgba(255,255,255,.1)}
 }
+/* Homepage success story video */
+.home-story{padding-bottom:8px}
+.home-story .sec-title .gold{color:var(--gold)}
+.story-video{max-width:880px;margin:36px auto 0}
+.story-video .video-thumb{border-radius:20px;border:1px solid rgba(255,191,59,.35);box-shadow:0 24px 60px rgba(0,0,0,.5)}
+.story-meta{display:flex;justify-content:space-between;align-items:center;max-width:880px;margin:16px auto 0;text-align:left}
+.story-meta .video-name{font-family:var(--display);font-weight:700;font-size:1.05rem;color:var(--ink)}
+.story-meta a{color:var(--gold);text-decoration:none;font-weight:600}
