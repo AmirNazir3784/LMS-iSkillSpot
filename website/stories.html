@@ -46,13 +46,13 @@
           <div class="video-name">Saqib Majeed</div>
         </div>
       </article>
-      <article class="video-card reveal" data-video="" role="button" tabindex="0" aria-label="Play success story video">
+      <article class="video-card reveal" data-video="https://www.facebook.com/reel/2390856045069797/" role="button" tabindex="0" aria-label="Play Muhammad Waqar's success story video">
         <div class="video-thumb">
           <span class="play-btn"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#0A0D30"/></svg></span>
-          <span class="video-soon">Video coming soon</span>
+          <span class="video-soon">Watch his story</span>
         </div>
         <div class="video-meta">
-          <div class="video-name">Student Name</div>
+          <div class="video-name">Muhammad Waqar</div>
         </div>
       </article>
       <article class="video-card reveal" data-video="" role="button" tabindex="0" aria-label="Play success story video">
@@ -209,6 +209,7 @@
     if(!url) return '';
     var m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/);
     if(m) return 'https://www.youtube.com/embed/' + m[1] + '?autoplay=1&rel=0';
+    if(/facebook\.com\//.test(url)) return 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(url) + '&show_text=false&autoplay=true';
     return url;
   }
   function openPlayer(card){

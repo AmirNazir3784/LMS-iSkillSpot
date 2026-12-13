@@ -60,17 +60,17 @@
 <section class="home-story">
   <div class="wrap reveal">
     <div class="story-split">
-      <article class="video-card story-video" data-video="" role="button" tabindex="0" aria-label="Play success story video">
+      <article class="video-card story-video" data-video="https://www.facebook.com/reel/2390856045069797/" role="button" tabindex="0" aria-label="Play success story video">
         <div class="video-thumb">
           <span class="play-btn"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M8 5v14l11-7z" fill="#0A0D30"/></svg></span>
-          <span class="video-soon">Video coming soon</span>
+          <span class="video-soon">Watch his story</span>
         </div>
       </article>
       <div class="story-text">
         <div class="eyebrow">Success Story</div>
         <h2 class="sec-title">Hear it from <span class="gold">our student</span></h2>
-        <p class="story-quote">&ldquo;I joined with zero experience. Within months of finishing my course, I landed my first client and started earning online — right here from Shujabad.&rdquo;</p>
-        <div class="video-name">Student Name</div>
+        <p class="story-quote">&ldquo;Before joining iSkillSpot, I visited many institutes — but I found this one excellent, both religiously and professionally. The skills I learned here gave me employment and a good livelihood. I am grateful to my teachers, and I recommend everyone visit this institute once.&rdquo;</p>
+        <div class="video-name">Muhammad Waqar</div>
         <a class="story-more" href="stories.html">Watch more stories &rarr;</a>
       </div>
     </div>
@@ -262,6 +262,7 @@
     if(!url) return '';
     var m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{6,})/);
     if(m) return 'https://www.youtube.com/embed/' + m[1] + '?autoplay=1&rel=0';
+    if(/facebook\.com\//.test(url)) return 'https://www.facebook.com/plugins/video.php?href=' + encodeURIComponent(url) + '&show_text=false&autoplay=true';
     return url;
   }
   function openPlayer(card){
