@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { requirePermission } from "@/lib/auth/guards";
 import { setSetting, DEFAULT_SETTINGS } from "@/lib/settings";
 import { logAction } from "@/lib/audit";
+import { isDatabaseUnreachable, DB_UNREACHABLE_MESSAGE } from "@/lib/db-error";
 
 export async function saveSettingsAction(formData: FormData) {
   const session = await requirePermission("settings.manage");
@@ -15,7 +16,10 @@ export async function saveSettingsAction(formData: FormData) {
     await logAction({ userId: session.userId, action: "Updated settings", entity: "Setting" });
     revalidatePath("/admin/settings");
     return { ok: true };
-  } catch {
-    return { ok: false, error: "Failed to save settings." };
+  } catch (e) {
+    return {
+      ok: false,
+      error: isDatabaseUnreachable(e) ? DB_UNREACHABLE_MESSAGE : "Failed to save settings.",
+    };
   }
 }

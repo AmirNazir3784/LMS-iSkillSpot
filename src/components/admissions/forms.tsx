@@ -18,6 +18,7 @@ export function ActionForm({
   children,
   label,
   className = "space-y-4",
+  stickySave = false,
 }: {
   action: (
     state: AdmissionActionState,
@@ -26,13 +27,11 @@ export function ActionForm({
   children: React.ReactNode;
   label: string;
   className?: string;
+  stickySave?: boolean;
 }) {
   const [state, submit, pending] = useActionState(action, {});
-  return (
-    <form action={submit} className={className}>
-      <fieldset disabled={pending} className="min-w-0 space-y-4">
-        {children}
-      </fieldset>
+  const saveRow = (
+    <>
       {state.error && (
         <p role="alert" className="text-sm text-destructive">
           {state.error}
@@ -46,6 +45,20 @@ export function ActionForm({
       <Button type="submit" disabled={pending}>
         {pending ? "Please wait…" : label}
       </Button>
+    </>
+  );
+  return (
+    <form action={submit} className={className}>
+      <fieldset disabled={pending} className="min-w-0 space-y-4">
+        {children}
+      </fieldset>
+      {stickySave ? (
+        <div className="sticky bottom-0 z-10 space-y-2 border-t border-border bg-background/95 py-3 backdrop-blur">
+          {saveRow}
+        </div>
+      ) : (
+        saveRow
+      )}
     </form>
   );
 }

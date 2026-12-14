@@ -30,6 +30,9 @@ const SYSTEM_FIELDS: FieldDef[] = [
 export function SettingsForm({ settings }: { settings: Record<string, string> }) {
   const [msg, setMsg] = useState<{ text: string; ok: boolean } | null>(null);
   const [busy, setBusy] = useState(false);
+  // Controlled values so a failed save never wipes what was typed
+  // (React resets uncontrolled form fields after a form action).
+  const [values, setValues] = useState<Record<string, string>>(() => ({ ...settings }));
 
   async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -56,7 +59,8 @@ export function SettingsForm({ settings }: { settings: Record<string, string> })
                 name={f.key}
                 type={f.type ?? "text"}
                 placeholder={f.placeholder}
-                defaultValue={settings[f.key] ?? ""}
+                value={values[f.key] ?? ""}
+                onChange={(e) => setValues((v) => ({ ...v, [f.key]: e.target.value }))}
               />
             </div>
           ))}
@@ -77,14 +81,15 @@ export function SettingsForm({ settings }: { settings: Record<string, string> })
                 name={f.key}
                 type={f.type ?? "text"}
                 placeholder={f.placeholder}
-                defaultValue={settings[f.key] ?? ""}
+                value={values[f.key] ?? ""}
+                onChange={(e) => setValues((v) => ({ ...v, [f.key]: e.target.value }))}
               />
             </div>
           ))}
         </CardContent>
       </Card>
 
-      <div className="flex items-center gap-3">
+      <div className="sticky bottom-0 z-10 flex items-center gap-3 border-t border-border bg-background/95 py-3 backdrop-blur">
         <Button type="submit" disabled={busy}>{busy ? "Saving…" : "Save general settings"}</Button>
         {msg && (
           <span className={msg.ok ? "text-sm text-green-700 dark:text-green-400" : "text-sm text-destructive"}>

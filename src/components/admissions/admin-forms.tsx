@@ -195,6 +195,21 @@ export function AdmissionSettingsForm({
       : [{ name: "", method: "BANK_TRANSFER", account: "" }]
   );
 
+  // Controlled state for every field: React resets uncontrolled inputs
+  // after a form action, which wiped typed entries when a save failed.
+  const [open, setOpen] = useState(settings.open);
+  const [whatsapp, setWhatsapp] = useState(settings.whatsapp);
+  const [instructions, setInstructions] = useState(settings.instructions);
+  const [courseState, setCourseState] = useState<Record<string, { open: boolean; payment: string }>>(
+    () =>
+      Object.fromEntries(
+        courses.map((c) => [
+          c.id,
+          { open: !!c.admissionsOpen, payment: c.admissionPayment != null ? String(c.admissionPayment) : "" },
+        ])
+      )
+  );
+
   function updateMethod(index: number, patch: Partial<PaymentMethodItem>) {
     setMethods((prev) => prev.map((m, i) => (i === index ? { ...m, ...patch } : m)));
   }
@@ -223,9 +238,10 @@ export function AdmissionSettingsForm({
         <ActionForm
           action={saveAdmissionSettingsAction}
           label="Save admission settings"
+          stickySave
         >
           <label className="flex items-center gap-2 rounded-md border border-border bg-muted/30 p-3 text-sm font-medium">
-            <input type="checkbox" name="open" defaultChecked={settings.open} className="h-4 w-4" />
+            <input type="checkbox" name="open" checked={open} onChange={(e) => setOpen(e.target.checked)} className="h-4 w-4" />
             Open public student admissions
           </label>
 
@@ -237,7 +253,8 @@ export function AdmissionSettingsForm({
               id="whatsapp"
               name="whatsapp"
               placeholder="+92 300 1234567"
-              defaultValue={settings.whatsapp}
+              value={whatsapp}
+              onChange={(e) => setWhatsapp(e.target.value)}
               required
             />
           </div>
@@ -248,7 +265,8 @@ export function AdmissionSettingsForm({
               id="instructions"
               name="instructions"
               placeholder="Pay the admission fee using one of the accounts below and send the screenshot on WhatsApp."
-              defaultValue={settings.instructions}
+              value={instructions}
+              onChange={(e) => setInstructions(e.target.value)}
               rows={3}
               maxLength={2000}
               className="w-full rounded-md border border-input bg-background p-3 text-sm"
@@ -331,7 +349,10 @@ export function AdmissionSettingsForm({
                     <input
                       type="checkbox"
                       name={`open:${c.id}`}
-                      defaultChecked={c.admissionsOpen}
+                      checked={courseState[c.id]?.open ?? false}
+                      onChange={(e) =>
+                        setCourseState((s) => ({ ...s, [c.id]: { ...s[c.id], open: e.target.checked } }))
+                      }
                       className="h-4 w-4"
                     />
                     {c.title}
@@ -360,7 +381,10 @@ export function AdmissionSettingsForm({
                     min="0"
                     step="1"
                     placeholder="5000"
-                    defaultValue={c.admissionPayment ?? ""}
+                    value={courseState[c.id]?.payment ?? ""}
+                    onChange={(e) =>
+                      setCourseState((s) => ({ ...s, [c.id]: { ...s[c.id], payment: e.target.value } }))
+                    }
                   />
                 </div>
               </div>
