@@ -25,6 +25,7 @@ import {
   paymentMethodsSchema,
 } from "@/lib/admission-policy";
 import { recomputeFeeStatus } from "@/lib/data/fees";
+import { notifyUser } from "@/lib/notifications";
 import { assertPaymentReferenceUnused } from "@/lib/payment-reference";
 
 export const registrationSchema = z
@@ -270,7 +271,7 @@ export async function approveAdmission(
   input: z.infer<typeof approvalSchema>,
 ) {
   const d = approvalSchema.parse(input);
-  return db.$transaction(
+  const approvedId = await db.$transaction(
     async (tx) => {
       await authorizeActor(tx, session, "student.create");
       // Serialize approvals with all payment write paths, including legacy payments.
@@ -431,6 +432,25 @@ export async function approveAdmission(
     },
     { timeout: 20000 },
   );
+  // Post-commit welcome notification (never throws; dedupe makes re-fire safe).
+  try {
+  const approved = await db.admission.findUnique({
+    where: { id: approvedId },
+    select: { userId: true, course: { select: { title: true } } },
+  });
+  if (approved) {
+    await notifyUser(approved.userId, {
+      title: "Admission approved — welcome to iSkillSpot",
+      message: approved.course
+        ? `Your admission to ${approved.course.title} is approved. Your student portal is now active.`
+        : "Your admission is approved. Your student portal is now active.",
+      type: "SYSTEM",
+      linkUrl: "/student/courses",
+      dedupeKey: `admission-approved:${approvedId}`,
+    });
+  }
+  } catch { /* approval already committed; notification is best-effort */ }
+  return approvedId;
 }
 
 export async function queueAdmissionConfirmation(

@@ -30,11 +30,11 @@ export default async function StudentProfilePage() {
         <CardContent className="grid gap-2 sm:grid-cols-2">
           <Row label="Student ID" value={full.studentId} />
           <Row label="Status" value={<StatusBadge status={full.status} />} />
-          <Row label="Username" value={full.user.username} />
+          {!/^student\.[0-9a-f]{16,}$/.test(full.user.username) && <Row label="Username" value={full.user.username} />}
           <Row label="Email" value={full.email} />
           <Row label="Phone" value={full.phone} />
           <Row label="WhatsApp" value={full.whatsapp} />
-          <Row label="City" value={full.city} />
+          {full.city && <Row label="City" value={full.city} />}
           <Row label="Admission date" value={formatDate(full.admissionDate)} />
         </CardContent>
       </Card>
