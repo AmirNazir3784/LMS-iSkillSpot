@@ -105,7 +105,7 @@ export default async function AdmissionsPage({
         >
           <option value="">All statuses</option>
           {statuses.map((s) => (
-            <option key={s}>{s}</option>
+            <option key={s} value={s}>{s.replace(/_/g, " ").toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())}</option>
           ))}
         </select>
         <Button>Search</Button>

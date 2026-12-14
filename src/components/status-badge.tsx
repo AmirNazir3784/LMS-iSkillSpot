@@ -33,5 +33,5 @@ const MAP: Record<string, "default" | "success" | "warning" | "danger" | "neutra
 
 export function StatusBadge({ status }: { status: string }) {
   const variant = MAP[status] ?? "neutral";
-  return <Badge variant={variant}>{status.replace(/_/g, " ").toLowerCase()}</Badge>;
+  return <Badge variant={variant}>{status.replace(/_/g, " ").toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())}</Badge>;
 }

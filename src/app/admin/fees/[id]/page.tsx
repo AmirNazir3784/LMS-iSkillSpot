@@ -68,7 +68,7 @@ export default async function FeeDetailPage({
         </Card>
         <Card className="p-4">
           <p className="text-sm text-muted-foreground">Status</p>
-          <p className="mt-1"><StatusBadge status={fee.status} /></p>
+          <div className="mt-1"><StatusBadge status={fee.status} /></div>
         </Card>
       </div>
 

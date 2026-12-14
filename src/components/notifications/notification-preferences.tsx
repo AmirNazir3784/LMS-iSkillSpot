@@ -9,7 +9,6 @@ const TYPE_LABELS: Record<string, string> = {
   LESSON: "Lessons",
   ASSIGNMENT: "Assignments",
   QUIZ: "Quizzes",
-  ATTENDANCE: "Attendance",
   ANNOUNCEMENT: "Announcements",
   CERTIFICATE: "Certificates",
   FEE: "Fees & payments",

@@ -41,7 +41,7 @@ export default async function AdminBatchDetailPage({
         <CardContent className="grid gap-4 p-6 sm:grid-cols-3">
           <div>
             <p className="text-sm text-muted-foreground">Status</p>
-            <p className="mt-1"><StatusBadge status={batch.status} /></p>
+            <div className="mt-1"><StatusBadge status={batch.status} /></div>
           </div>
           <div>
             <p className="text-sm text-muted-foreground">Dates</p>

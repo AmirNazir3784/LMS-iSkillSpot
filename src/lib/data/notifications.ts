@@ -35,7 +35,6 @@ export const NOTIFICATION_TYPES: NotificationType[] = [
   "LESSON",
   "ASSIGNMENT",
   "QUIZ",
-  "ATTENDANCE",
   "ANNOUNCEMENT",
   "CERTIFICATE",
   "FEE",

@@ -46,7 +46,7 @@ export default async function AdminCourseDetailPage({
         <CardContent className="grid gap-4 p-6 sm:grid-cols-4">
           <div>
             <p className="text-sm text-muted-foreground">Status</p>
-            <p className="mt-1"><StatusBadge status={course.status} /></p>
+            <div className="mt-1"><StatusBadge status={course.status} /></div>
           </div>
           <div>
             <p className="text-sm text-muted-foreground">Level</p>

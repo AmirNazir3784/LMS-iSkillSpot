@@ -93,7 +93,7 @@ export default async function AccountsPage({
                         </div>
                       )}
                     </td>
-                    <td className="whitespace-nowrap px-4 py-3">{user.role}</td>
+                    <td className="whitespace-nowrap px-4 py-3">{user.role.replace(/_/g, " ").toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())}</td>
                     <td className="whitespace-nowrap px-4 py-3">
                       <StatusBadge status={user.status} />
                     </td>

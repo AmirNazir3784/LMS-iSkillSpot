@@ -52,7 +52,7 @@ export default async function AnnouncementDetailPage({
       <div className="mb-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
         <Card className="p-4">
           <p className="text-sm text-muted-foreground">Status</p>
-          <p className="mt-1"><StatusBadge status={announcement.status} /></p>
+          <div className="mt-1"><StatusBadge status={announcement.status} /></div>
         </Card>
         <Card className="p-4">
           <p className="text-sm text-muted-foreground">Audience</p>
