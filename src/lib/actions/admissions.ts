@@ -39,7 +39,9 @@ const generic = {
   message:
     "If this address is eligible, an email will arrive shortly. Check spam or sign in to resume your application.",
 };
-const errorState = (e: unknown): AdmissionActionState => ({
+const errorState = (e: unknown): AdmissionActionState => {
+  console.error("[admission-action]", e);
+  return {
   error: isDatabaseUnreachable(e)
     ? DB_UNREACHABLE_MESSAGE
     : e instanceof AccountError
@@ -47,7 +49,8 @@ const errorState = (e: unknown): AdmissionActionState => ({
       : e instanceof z.ZodError
         ? e.issues[0].message
         : "Unable to complete this request. Please try again.",
-});
+  };
+};
 export async function registerStudentAction(
   _: AdmissionActionState,
   form: FormData,
