@@ -94,7 +94,14 @@ export function AppShell({
               <Menu className="h-5 w-5" />
             </Button>
             <span className="text-sm text-muted-foreground">
-              Welcome, <span className="font-medium text-foreground">{displayName}</span>
+              Welcome,{" "}
+              {role === "STUDENT" ? (
+                <span className="font-medium text-foreground">{displayName}</span>
+              ) : (
+                <Link href="/admin/profile" className="font-medium text-foreground hover:underline">
+                  {displayName}
+                </Link>
+              )}
             </span>
           </div>
           <div className="flex items-center gap-2">

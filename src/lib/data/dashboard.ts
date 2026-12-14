@@ -53,7 +53,7 @@ export async function getStudentStatusBreakdown() {
 }
 
 /**
- * At-risk = average course progress below threshold.
+ * At-risk = average course progress below threshold, after a 7-day grace period from admission.
  * Computed from real data. (Attendance-based risk was removed with the
  * attendance module in the agency-model change.)
  */
@@ -78,7 +78,7 @@ export async function getAtRiskStudents() {
     FROM "Student" s
     INNER JOIN "Enrollment" e ON e."studentId" = s.id
     INNER JOIN "Course" c ON c.id = e."courseId"
-    WHERE s.status = 'ACTIVE'
+    WHERE s.status = 'ACTIVE' AND s."admissionDate" < NOW() - INTERVAL '7 days'
     GROUP BY s.id, s."studentId", s."fullName"
     HAVING ROUND(AVG(e.progress)) < ${progressThreshold}
     ORDER BY progress ASC, s."fullName" ASC
