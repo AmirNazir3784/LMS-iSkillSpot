@@ -21,7 +21,7 @@ export default async function SettingsPage() {
       <div className="max-w-4xl space-y-8">
         <nav
           aria-label="Settings sections"
-          className="sticky top-0 z-20 -mx-1 flex gap-2 border-b border-border bg-background/95 px-1 py-3 backdrop-blur"
+          className="sticky -top-4 z-30 -mx-4 flex gap-2 border-b border-border bg-background px-4 py-3 lg:-top-6 lg:-mx-6 lg:px-6"
         >
           <a href="#general" className="rounded-md border border-border px-3 py-1.5 text-sm font-medium hover:bg-muted">
             General
