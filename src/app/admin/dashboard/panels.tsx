@@ -64,7 +64,7 @@ export async function EnrollmentPanel({
         <CardTitle>Enrollment by course</CardTitle>
       </CardHeader>
       <CardContent>
-        {enrollment.length ? (
+        {enrollment.some((c) => c.value > 0) ? (
           <EnrollmentChartLazy data={enrollment} />
         ) : (
           <p className="py-12 text-center text-sm text-muted-foreground">No enrollment data yet.</p>

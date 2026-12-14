@@ -35,14 +35,17 @@
     <div class="center reveal">
       <div class="eyebrow">Admissions</div>
       <h1 class="sec-title">Enroll at iSkillSpot</h1>
-      <p class="sec-lead" style="margin:0 auto">Fill the form below to create your student account and submit your application. Then pay the admission amount and send us the screenshot on WhatsApp — your portal access arrives by email once we approve it.</p>
+      <p class="sec-lead" id="introLead" style="margin:0 auto">Fill the form below to create your student account and submit your application. Then pay the admission amount and send us the screenshot on WhatsApp — your portal access arrives by email once we approve it.</p>
     </div>
 
     <div class="enroll-wrap reveal" style="margin-top:40px">
       <div class="enroll-card">
 
         <p id="loadingMsg" class="pay-line">Loading courses…</p>
-        <p id="closedMsg" class="pay-line" style="display:none">Admissions are currently closed. Please message us on WhatsApp or visit the institute for assistance.</p>
+        <div id="closedBlock" style="display:none">
+          <p id="closedMsg" class="pay-line">Admissions are currently closed. Please message us on WhatsApp or visit the institute for assistance.</p>
+          <p style="text-align:center;margin-top:18px"><a class="btn btn-gold" href="https://wa.me/923196986032" target="_blank" rel="noopener">Message us on WhatsApp</a></p>
+        </div>
 
         <!-- Step 1: application form -->
         <form id="enrollForm" style="display:none" novalidate>

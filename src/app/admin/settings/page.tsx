@@ -19,8 +19,23 @@ export default async function SettingsPage() {
         description="Manage institute details, academic rules, and online admissions"
       />
       <div className="max-w-4xl space-y-8">
-        <SettingsForm settings={settings} />
-        <AdmissionSettingsForm settings={admissions} courses={courses.map(c => ({ ...c, batches: [] }))} />
+        <nav
+          aria-label="Settings sections"
+          className="sticky top-0 z-20 -mx-1 flex gap-2 border-b border-border bg-background/95 px-1 py-3 backdrop-blur"
+        >
+          <a href="#general" className="rounded-md border border-border px-3 py-1.5 text-sm font-medium hover:bg-muted">
+            General
+          </a>
+          <a href="#public-admissions" className="rounded-md border border-border px-3 py-1.5 text-sm font-medium hover:bg-muted">
+            Public Admissions
+          </a>
+        </nav>
+        <div id="general" className="scroll-mt-20">
+          <SettingsForm settings={settings} />
+        </div>
+        <div id="public-admissions" className="scroll-mt-20">
+          <AdmissionSettingsForm settings={admissions} courses={courses.map(c => ({ ...c, batches: [] }))} />
+        </div>
       </div>
     </>
   );

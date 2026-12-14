@@ -73,7 +73,7 @@ export function NotificationPreferences({ initial, pushConfigured }: { initial: 
                     <input
                       type="checkbox"
                       className="h-4 w-4"
-                      checked={r.push}
+                      checked={pushConfigured ? r.push : false}
                       disabled={!pushConfigured || saving === `${r.type}:push`}
                       onChange={(e) => toggle(r.type, "push", e.target.checked)}
                       aria-label={`${TYPE_LABELS[r.type] ?? r.type} push notifications`}

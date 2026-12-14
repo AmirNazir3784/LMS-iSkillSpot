@@ -26,6 +26,7 @@
       <a href="stories.html">Our Stories</a>
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
+      <a href="http://localhost:3000/login" id="studentLoginLink" class="btn btn-ghost">Student Login</a>
       <a href="enroll.html" class="btn btn-gold">Enroll now</a>
     </div>
   </div>
@@ -238,6 +239,10 @@
 
 <script src="js/main.js"></script>
 <script src="js/config.js"></script>
+<script>
+  // Point Student Login at the right LMS (live domain vs local) via LMS_BASE.
+  document.getElementById("studentLoginLink").href = LMS_BASE + "/login";
+</script>
 <script src="js/courses.js"></script>
 <div class="lightbox" id="videoLightbox" role="dialog" aria-modal="true" aria-label="Success story video player">
   <button class="lb-close" id="lbClose" aria-label="Close video">&times;</button>

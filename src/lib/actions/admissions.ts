@@ -22,6 +22,7 @@ import {
   queueAdmissionConfirmation,
 } from "@/lib/admissions";
 import { emailTemplate, queueEmail } from "@/lib/email";
+import { isDatabaseUnreachable, DB_UNREACHABLE_MESSAGE } from "@/lib/db-error";
 import {
   paymentMethodsSchema,
   whatsappUrl,
@@ -39,8 +40,9 @@ const generic = {
     "If this address is eligible, an email will arrive shortly. Check spam or sign in to resume your application.",
 };
 const errorState = (e: unknown): AdmissionActionState => ({
-  error:
-    e instanceof AccountError
+  error: isDatabaseUnreachable(e)
+    ? DB_UNREACHABLE_MESSAGE
+    : e instanceof AccountError
       ? e.message
       : e instanceof z.ZodError
         ? e.issues[0].message

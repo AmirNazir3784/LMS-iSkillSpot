@@ -1,5 +1,17 @@
 const loadingMsg = document.getElementById("loadingMsg");
 const closedMsg = document.getElementById("closedMsg");
+const closedBlock = document.getElementById("closedBlock");
+const introLead = document.getElementById("introLead");
+
+function showClosed(message) {
+  if (message) closedMsg.textContent = message;
+  // The "fill the form below" intro makes no sense with no form.
+  if (introLead) {
+    introLead.textContent =
+      "Online admissions are closed right now. Message us on WhatsApp or visit the institute and we will help you enroll.";
+  }
+  closedBlock.style.display = "block";
+}
 const form = document.getElementById("enrollForm");
 const formError = document.getElementById("formError");
 const submitBtn = document.getElementById("submitBtn");
@@ -30,14 +42,13 @@ async function loadCourses() {
     const data = await res.json();
     loadingMsg.style.display = "none";
     if (!data.admissionsOpen) {
-      closedMsg.style.display = "block";
+      showClosed();
       return;
     }
     courses = data.courses || [];
     currency = data.currency || "PKR";
     if (!courses.length) {
-      closedMsg.textContent = "No courses are currently accepting admissions. Please message us on WhatsApp or visit the institute for assistance.";
-      closedMsg.style.display = "block";
+      showClosed("No courses are currently accepting admissions. Please message us on WhatsApp or visit the institute for assistance.");
       return;
     }
     courseSelect.replaceChildren(
