@@ -133,7 +133,7 @@ document.getElementById("pwToggle")?.addEventListener("click", function () {
   const pw = document.getElementById("password");
   const show = pw.type === "password";
   pw.type = show ? "text" : "password";
-  this.textContent = show ? "🙈" : "👁";
+  this.classList.toggle("showing", show);
   this.setAttribute("aria-label", show ? "Hide password" : "Show password");
   this.setAttribute("aria-pressed", String(show));
   pw.focus();
