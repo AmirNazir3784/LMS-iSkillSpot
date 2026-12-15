@@ -38,7 +38,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(10,13,48,.85)
   color:var(--navy-deep);font-family:var(--display);font-size:.82rem;font-weight:700;letter-spacing:.14em;white-space:nowrap}
 @keyframes announcement-scroll{to{transform:translateX(-50%)}}
 /* Homepage anchors must clear the fixed nav (68px) + announcement rail (58px) */
-#courses,#how,#why,#faq{scroll-margin-top:138px}
+#courses,#how,#why,#faq,#team{scroll-margin-top:138px}
 
 /* ---------- Hero ---------- */
 header{min-height:auto;display:flex;align-items:center;position:relative;
