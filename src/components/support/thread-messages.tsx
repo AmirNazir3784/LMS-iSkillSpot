@@ -20,16 +20,18 @@ export function ThreadMessages({
   messages,
   viewerSide,
   studentName,
+  className,
 }: {
   messages: SupportThreadMessage[];
   viewerSide: "student" | "staff";
   studentName: string;
+  className?: string;
 }) {
   if (messages.length === 0) {
     return <p className="text-sm text-muted-foreground">No messages yet.</p>;
   }
   return (
-    <div className="space-y-2 rounded-xl bg-[#ece5dd] p-4 dark:bg-muted/40">
+    <div className={cn("space-y-2 rounded-xl bg-[#ece5dd] p-4 dark:bg-muted/40", className)}>
       {messages.map((m) => {
         const own = m.side === viewerSide;
         const read = Boolean(m.readAt);
