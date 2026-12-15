@@ -30,17 +30,51 @@
   </div>
 </nav>
 
-<section class="courses">
-  <div class="wrap">
-    <div class="center reveal">
+<section class="courses enroll-section">
+  <div class="wrap enroll-layout">
+
+    <!-- Left: content -->
+    <div class="enroll-intro reveal">
       <div class="eyebrow">Admissions</div>
       <h1 class="sec-title">Enroll at iSkillSpot</h1>
-      <p class="sec-lead" id="introLead" style="margin:0 auto">Fill the form below to create your student account and submit your application. Then pay the admission amount and send us the screenshot on WhatsApp — your portal access arrives by email once we approve it.</p>
+      <p class="sec-lead" id="introLead">Fill the form to create your student account and submit your application. Then pay the admission amount and send us the screenshot on WhatsApp — your portal access arrives by email once we approve it.</p>
+
+      <h2 class="enroll-steps-title">How it works</h2>
+      <ol class="enroll-steps">
+        <li>
+          <span class="enroll-step-num">1</span>
+          <div>
+            <h3>Fill the form</h3>
+            <p>Your name, email, WhatsApp number, a password for your student portal, and the course you want.</p>
+          </div>
+        </li>
+        <li>
+          <span class="enroll-step-num">2</span>
+          <div>
+            <h3>Pay admission + WhatsApp screenshot</h3>
+            <p>Pay the required admission amount to the account shown after you submit, then send the payment screenshot on WhatsApp.</p>
+          </div>
+        </li>
+        <li>
+          <span class="enroll-step-num">3</span>
+          <div>
+            <h3>Approval + portal access</h3>
+            <p>We verify your payment and approve your admission. You receive an email with your student portal access.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="enroll-contact">
+        <a href="tel:+923196986032"><span>Call / WhatsApp</span><strong>0319-6986032</strong></a>
+        <div><span>Timings</span><strong>Mon–Sat, 9:00 AM–8:00 PM</strong></div>
+        <div><span>Visit us</span><strong>Near Ittefaq Rice Mill, Shujabad</strong></div>
+      </div>
     </div>
 
-    <div class="enroll-wrap reveal" style="margin-top:40px">
+    <!-- Right: form -->
+    <div class="enroll-wrap reveal">
       <div class="enroll-card">
-
+        <h2 class="enroll-card-title">Application form</h2>
         <p id="loadingMsg" class="pay-line">Loading courses…</p>
         <div id="closedBlock" style="display:none">
           <p id="closedMsg" class="pay-line">Admissions are currently closed. Please message us on WhatsApp or visit the institute for assistance.</p>
@@ -57,10 +91,13 @@
           <p class="enroll-hint">Your approval and portal access email will be sent to this address — double-check it.</p>
 
           <label for="phone">WhatsApp / phone number</label>
-          <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+92 300 1234567" required>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="03001234567" required>
 
           <label for="password">Create a password</label>
-          <input id="password" name="password" type="password" autocomplete="new-password" required>
+          <div class="pw-wrap">
+            <input id="password" name="password" type="password" autocomplete="new-password" required>
+            <button type="button" id="pwToggle" class="pw-toggle" aria-label="Show password" aria-pressed="false"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/><line class="eye-slash" x1="3" y1="3" x2="21" y2="21"/></svg></button>
+          </div>
           <p class="enroll-hint">At least 12 characters, with uppercase, lowercase, a number and a symbol. You will use it to sign in to your student portal.</p>
 
           <label for="courseId">Choose your course</label>
@@ -85,7 +122,10 @@
         </div>
 
       </div>
+    
+      </div>
     </div>
+
   </div>
 </section>
 

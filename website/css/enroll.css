@@ -1,10 +1,32 @@
-.enroll-wrap{max-width:680px;margin:0 auto}
-.enroll-card{background:var(--navy-card);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:32px 28px}
+/* Enroll page: content left, form right (stacks on mobile) */
+.enroll-section{padding-bottom:72px}
+.enroll-layout{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:52px;align-items:start}
+
+/* Left column */
+.enroll-intro{padding-top:6px}
+.enroll-intro .sec-lead{max-width:520px}
+.enroll-steps-title{font-size:1.15rem;font-weight:700;margin:34px 0 16px}
+.enroll-steps{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.enroll-steps li{display:flex;gap:16px;align-items:flex-start;background:linear-gradient(165deg,#363D94,#282E78);border:1px solid rgba(255,191,59,.28);border-radius:16px;box-shadow:0 18px 44px rgba(0,0,0,.45);padding:18px 20px}
+.enroll-step-num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--navy-deep);font-family:var(--display);font-weight:800;font-size:1rem;display:flex;align-items:center;justify-content:center;margin-top:2px}
+.enroll-steps h3{font-size:1rem;font-weight:700;margin-bottom:3px}
+.enroll-steps p{color:var(--soft);font-size:.95rem;line-height:1.55}
+.enroll-contact{margin-top:22px;border-top:1px solid rgba(255,255,255,.1);padding-top:20px;display:grid;gap:12px}
+.enroll-contact span{display:block;font-family:var(--display);font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-bottom:1px}
+.enroll-contact strong{font-family:var(--display);font-weight:600;font-size:1rem;color:var(--ink)}
+.enroll-contact a{text-decoration:none}
+.enroll-contact a:hover strong{color:var(--gold)}
+
+/* Right column: form card */
+.enroll-wrap{width:100%}
+.enroll-card{background:linear-gradient(165deg,#363D94,#282E78);border:1px solid rgba(255,191,59,.28);border-radius:18px;box-shadow:0 18px 44px rgba(0,0,0,.45);padding:30px 30px 32px}
+.enroll-card-title{font-size:1.3rem;font-weight:700;margin-bottom:20px}
 .enroll-card label{display:block;font-family:var(--display);font-weight:600;font-size:.9rem;color:var(--ink);margin:18px 0 6px}
-.enroll-card label:first-of-type{margin-top:0}
+.enroll-card form label:first-of-type{margin-top:0}
 .enroll-card input,.enroll-card select{width:100%;box-sizing:border-box;background:var(--navy);border:1px solid rgba(255,255,255,.16);border-radius:10px;color:var(--ink);font-family:var(--body);font-size:1rem;padding:12px 14px}
+.enroll-card input::placeholder{color:var(--muted)}
 .enroll-card input:focus,.enroll-card select:focus{outline:2px solid var(--gold);outline-offset:1px;border-color:transparent}
-.enroll-hint{color:var(--muted);font-size:.85rem;margin-top:6px}
+.enroll-hint{color:var(--soft);font-size:.85rem;margin-top:6px;line-height:1.5}
 .enroll-fee{color:var(--gold);font-family:var(--display);font-weight:600;margin-top:10px;min-height:1.4em}
 .enroll-error{display:none;background:rgba(255,90,90,.12);border:1px solid rgba(255,90,90,.45);color:#ffb4b4;border-radius:10px;padding:12px 14px;margin-top:18px;font-size:.95rem}
 .enroll-submit{margin-top:24px;width:100%;text-align:center;border:none;font-size:1rem}
@@ -14,5 +36,25 @@
 .pay-method p{color:var(--soft);white-space:pre-wrap;word-break:break-word;font-size:.95rem}
 .pay-line{color:var(--soft);margin-top:8px}
 .pay-line strong{color:var(--ink)}
-.enroll-note{color:var(--muted);font-size:.9rem;margin-top:16px;line-height:1.6}
+.enroll-note{color:var(--soft);font-size:.9rem;margin-top:16px;line-height:1.6}
 .wa-btn{display:block;text-align:center;margin-top:20px}
+
+.pw-wrap{position:relative}
+.pw-wrap input{padding-right:48px}
+.pw-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;padding:6px 8px;color:var(--soft);display:flex;opacity:.85}
+.pw-toggle:hover{opacity:1}
+
+/* Stack: content first, form second */
+@media (max-width:900px){
+  .enroll-layout{grid-template-columns:minmax(0,1fr);gap:36px}
+  .enroll-intro .sec-lead{max-width:640px}
+}
+@media (max-width:560px){
+  .enroll-section{padding-bottom:48px}
+  .enroll-card{padding:24px 20px 26px}
+  .enroll-steps li{padding:16px}
+  .enroll-contact{gap:14px}
+}
+.pw-toggle .eye-slash{display:none}
+.pw-toggle.showing .eye-slash{display:block}
+.pw-toggle.showing{color:var(--gold);opacity:1}
