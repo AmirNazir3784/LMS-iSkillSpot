@@ -40,14 +40,34 @@ export interface MyTicketItem {
   lastMessageAt: Date;
   createdAt: Date;
   messageCount: number;
+  lastMessagePreview: string | null;
+  /** Staff replies the student has not opened yet (chat-list badge). */
+  unreadCount: number;
 }
 
 export async function getMyTickets(studentId: string): Promise<MyTicketItem[]> {
+  const student = await db.student.findUnique({ where: { id: studentId }, select: { userId: true } });
   const rows = await db.supportTicket.findMany({
     where: { studentId },
     orderBy: { lastMessageAt: "desc" },
-    include: { _count: { select: { messages: true } } },
+    include: {
+      _count: { select: { messages: true } },
+      messages: { orderBy: { createdAt: "desc" }, take: 1, select: { body: true } },
+    },
   });
+  // Unread = staff messages with readAt still null, counted per ticket.
+  const unread = student
+    ? await db.supportMessage.groupBy({
+        by: ["ticketId"],
+        where: {
+          ticketId: { in: rows.map((t) => t.id) },
+          authorId: { not: student.userId },
+          readAt: null,
+        },
+        _count: { _all: true },
+      })
+    : [];
+  const unreadByTicket = new Map(unread.map((u) => [u.ticketId, u._count._all]));
   return rows.map((t) => ({
     id: t.id,
     subject: t.subject,
@@ -56,6 +76,8 @@ export async function getMyTickets(studentId: string): Promise<MyTicketItem[]> {
     lastMessageAt: t.lastMessageAt,
     createdAt: t.createdAt,
     messageCount: t._count.messages,
+    lastMessagePreview: t.messages[0]?.body ?? null,
+    unreadCount: unreadByTicket.get(t.id) ?? 0,
   }));
 }
 
