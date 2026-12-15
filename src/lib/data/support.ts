@@ -70,6 +70,8 @@ export interface SupportThreadMessage {
   authorId: string;
   authorRole: Role;
   authorName: string;
+  /** When the other side opened the ticket (blue ticks); null = unread. */
+  readAt: Date | null;
   /** "student" = the ticket owner; "staff" = an admin/super admin. */
   side: "student" | "staff";
 }
@@ -129,22 +131,44 @@ function toThread(t: ThreadRow): SupportThread {
         authorId: m.authorId,
         authorRole: m.author.role,
         authorName: fromStudent ? t.student.fullName : m.author.username,
+        readAt: m.readAt,
         side: fromStudent ? ("student" as const) : ("staff" as const),
       };
     }),
   };
 }
 
+/**
+ * Mark the other side's messages read (blue ticks) when a ticket is
+ * opened. Best-effort: a failure (e.g. migration not applied yet) must
+ * never break the ticket page.
+ */
+async function markThreadRead(ticketId: string, authorWhere: { authorId: string } | { authorId: { not: string } }) {
+  try {
+    await db.supportMessage.updateMany({
+      where: { ticketId, readAt: null, ...authorWhere },
+      data: { readAt: new Date() },
+    });
+  } catch (e) {
+    console.error("[support] mark-read failed", e);
+  }
+}
+
 /** Student thread read — returns null for another student's ticket. */
 export async function getMyTicketThread(studentId: string, ticketId: string): Promise<SupportThread | null> {
   const t = await db.supportTicket.findFirst({ where: { id: ticketId, studentId }, include: threadInclude });
-  return t ? toThread(t) : null;
+  if (!t) return null;
+  // Student opened it: staff replies are now read.
+  await markThreadRead(ticketId, { authorId: { not: t.student.userId } });
+  return toThread(t);
 }
 
-/** Admin thread read — any ticket. */
+/** Admin thread read — any ticket. Opening marks student messages read. */
 export async function getTicketThreadForAdmin(ticketId: string): Promise<SupportThread | null> {
   const t = await db.supportTicket.findFirst({ where: { id: ticketId }, include: threadInclude });
-  return t ? toThread(t) : null;
+  if (!t) return null;
+  await markThreadRead(ticketId, { authorId: t.student.userId });
+  return toThread(t);
 }
 
 // ---------------------------------------------------------------------------

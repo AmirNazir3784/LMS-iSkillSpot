@@ -516,6 +516,7 @@ model SupportMessage {
   authorId  String
   body      String
   createdAt DateTime      @default(now())
+  readAt    DateTime?
   ticket    SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
   author    User          @relation("SupportMessageAuthor", fields: [authorId], references: [id], onDelete: Cascade)
 
