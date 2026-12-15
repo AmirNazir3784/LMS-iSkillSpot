@@ -4,6 +4,7 @@ import {
   submitWebsiteEnrollment,
 } from "@/lib/website-enroll";
 import { websiteCorsHeaders } from "@/lib/website-cors";
+import { isDatabaseUnreachable } from "@/lib/db-error";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -55,7 +56,17 @@ export async function POST(request: Request) {
       revalidatePath("/admin/admissions");
     }
     return json(request, result.body, result.status);
-  } catch {
+  } catch (e) {
+    console.error("[enroll]", e);
+    if (isDatabaseUnreachable(e))
+      return json(
+        request,
+        {
+          ok: false,
+          error: "We could not reach our system. Please try again in a moment.",
+        },
+        503,
+      );
     return json(
       request,
       { ok: false, error: "Unable to complete this request. Please try again." },
