@@ -132,18 +132,41 @@ export async function notifyUsers(userIds: string[], input: NotifyInput): Promis
     const activeIds = await filterByInAppPreference(active.map((u) => u.id), input.type ?? "SYSTEM");
     let created = 0;
     const createdIds: string[] = [];
+    // Bulk-insert per chunk: one round trip instead of one per recipient
+    // (sequential creates made announcement publish take 60-90s against a
+    // remote DB, and one failed create aborted all remaining recipients).
+    // skipDuplicates makes dedupe re-fires safe; newly created rows are
+    // then read back by dedupeKey so only they trigger a push. Without a
+    // dedupeKey there is nothing to read back, so push is skipped (in-app
+    // rows are still created) — all fan-out callers pass a dedupeKey.
     for (let i = 0; i < activeIds.length; i += CHUNK_SIZE) {
       const chunk = activeIds.slice(i, i + CHUNK_SIZE);
-      // Insert chunk-by-chunk (not createMany) so we know exactly which
-      // rows were newly created — only those may trigger a push.
-      for (const uid of chunk) {
-        try {
-          const row = await db.notification.create({ data: toRow(uid, input) });
-          createdIds.push(row.id);
-          created += 1;
-        } catch (e) {
-          if (!isUniqueViolation(e)) throw e;
+      try {
+        const beforeIds = input.dedupeKey
+          ? new Set(
+              (
+                await db.notification.findMany({
+                  where: { userId: { in: chunk }, dedupeKey: input.dedupeKey },
+                  select: { id: true },
+                })
+              ).map((r) => r.id)
+            )
+          : null;
+        const res = await db.notification.createMany({
+          data: chunk.map((uid) => toRow(uid, input)),
+          skipDuplicates: true,
+        });
+        created += res.count;
+        if (res.count > 0 && input.dedupeKey) {
+          const rows = await db.notification.findMany({
+            where: { userId: { in: chunk }, dedupeKey: input.dedupeKey },
+            select: { id: true },
+          });
+          createdIds.push(...rows.map((r) => r.id).filter((id) => !beforeIds?.has(id)));
         }
+      } catch (e) {
+        // One chunk failing must not starve the remaining recipients.
+        console.error("[notifications] notifyUsers chunk failed", e);
       }
     }
     await dispatchPushAfterCreate(createdIds);

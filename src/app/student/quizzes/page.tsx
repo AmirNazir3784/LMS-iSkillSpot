@@ -25,6 +25,7 @@ export default async function StudentQuizzesPage() {
                   <th className="px-4 py-3 font-medium">Status</th>
                   <th className="px-4 py-3 font-medium">Your best</th>
                   <th className="px-4 py-3 font-medium">Attempts left</th>
+                  <th className="px-4 py-3 font-medium"><span className="sr-only">Action</span></th>
                 </tr>
               </thead>
               <tbody>
@@ -57,6 +58,20 @@ export default async function StudentQuizzesPage() {
                       {q.bestPercentage !== null ? `${Math.round(q.bestPercentage)}% (pass mark ${q.passingScore}%)` : "—"}
                     </td>
                     <td className="px-4 py-3">{q.attemptsRemaining}</td>
+                    <td className="px-4 py-3 text-right">
+                      <Link
+                        href={`/student/quizzes/${q.id}`}
+                        className="inline-flex items-center rounded-md border border-border px-3 py-1.5 font-medium text-primary hover:bg-muted/60 hover:underline"
+                      >
+                        {q.latestInProgress
+                          ? "Continue"
+                          : q.myAttemptCount > 0 && q.attemptsRemaining === 0
+                            ? "View result"
+                            : q.myAttemptCount > 0
+                              ? "View / retry"
+                              : "Start quiz"}
+                      </Link>
+                    </td>
                   </tr>
                 ))}
               </tbody>
