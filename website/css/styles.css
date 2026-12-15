@@ -18,6 +18,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(10,13,48,.85)
 .nav-logo{display:inline-flex;align-items:center;gap:12px}
 .nav-logo img{height:40px;width:auto;display:block}
 .nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{white-space:nowrap}
+.nav-logo{flex-shrink:0}
 .nav-links a{font-family:var(--display);font-weight:800;font-size:1rem;color:var(--ink);transition:color .2s}
 .nav-links a:hover,.nav-links a:focus-visible{color:var(--gold)}
 .nav-links a.btn-gold{color:var(--navy-deep)}
@@ -156,6 +158,14 @@ section{padding:64px 0}
   html{scroll-behavior:auto}
 }
 
+/* Compact nav: logo + 6 links + 2 buttons need ~1400px at full size;
+   shrink spacing/type below that so labels never wrap to two lines. */
+@media (max-width:1400px){
+  .nav-links{gap:16px}
+  .nav-links a{font-size:.92rem}
+  .nav-links a.btn-gold,.nav-links a.btn-ghost{padding:9px 18px;font-size:.88rem}
+  .nav-logo img{height:34px}
+}
 /* Mobile */
 @media (max-width:1050px){
   .nav-links{display:none;position:absolute;top:68px;left:0;right:0;background:var(--navy-deep);
