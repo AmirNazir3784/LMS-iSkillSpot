@@ -35,7 +35,16 @@ export const registrationSchema = z
     phone: z
       .string()
       .trim()
-      .regex(/^\+?[0-9 ()-]{8,25}$/, "Enter a valid phone number"),
+      // Accept any common format: 03001234567, 0300-1234567,
+      // +92 300 1234567, 923001234567 — stored canonically as +92...
+      .transform((v) => {
+        const digits = v.replace(/[^0-9]/g, "");
+        if (digits.startsWith("92") && digits.length === 12) return "+" + digits;
+        if (digits.startsWith("0") && digits.length === 11) return "+92" + digits.slice(1);
+        if (digits.length === 10 && digits.startsWith("3")) return "+92" + digits;
+        return v;
+      })
+      .refine((v) => /^\+92[0-9]{10}$/.test(v), "Enter a valid phone number, e.g. 03001234567"),
     password: strongPassword,
     confirmPassword: z.string(),
   })
