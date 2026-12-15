@@ -153,7 +153,9 @@ export async function notifyUsers(userIds: string[], input: NotifyInput): Promis
             )
           : null;
         const res = await db.notification.createMany({
-          data: chunk.map((uid) => toRow(uid, input)),
+          // Explicit ids: createMany does not reliably apply client-side
+          // @default(cuid()) for every row.
+          data: chunk.map((uid) => ({ id: crypto.randomUUID(), ...toRow(uid, input) })),
           skipDuplicates: true,
         });
         created += res.count;
@@ -165,8 +167,18 @@ export async function notifyUsers(userIds: string[], input: NotifyInput): Promis
           createdIds.push(...rows.map((r) => r.id).filter((id) => !beforeIds?.has(id)));
         }
       } catch (e) {
-        // One chunk failing must not starve the remaining recipients.
-        console.error("[notifications] notifyUsers chunk failed", e);
+        // Bulk path failed: fall back to per-row creates for this chunk so
+        // recipients are never silently starved, then continue.
+        console.error("[notifications] notifyUsers bulk chunk failed, falling back", e);
+        for (const uid of chunk) {
+          try {
+            const row = await db.notification.create({ data: toRow(uid, input) });
+            createdIds.push(row.id);
+            created += 1;
+          } catch (err) {
+            if (!isUniqueViolation(err)) console.error("[notifications] fallback create failed", err);
+          }
+        }
       }
     }
     await dispatchPushAfterCreate(createdIds);
