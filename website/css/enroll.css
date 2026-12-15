@@ -16,3 +16,8 @@
 .pay-line strong{color:var(--ink)}
 .enroll-note{color:var(--muted);font-size:.9rem;margin-top:16px;line-height:1.6}
 .wa-btn{display:block;text-align:center;margin-top:20px}
+
+.pw-wrap{position:relative}
+.pw-wrap input{padding-right:48px}
+.pw-toggle{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:none;cursor:pointer;font-size:1.15rem;padding:6px 8px;opacity:.75}
+.pw-toggle:hover{opacity:1}

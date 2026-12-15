@@ -60,7 +60,10 @@
           <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="03001234567" required>
 
           <label for="password">Create a password</label>
-          <input id="password" name="password" type="password" autocomplete="new-password" required>
+          <div class="pw-wrap">
+            <input id="password" name="password" type="password" autocomplete="new-password" required>
+            <button type="button" id="pwToggle" class="pw-toggle" aria-label="Show password" aria-pressed="false">👁</button>
+          </div>
           <p class="enroll-hint">At least 12 characters, with uppercase, lowercase, a number and a symbol. You will use it to sign in to your student portal.</p>
 
           <label for="courseId">Choose your course</label>
